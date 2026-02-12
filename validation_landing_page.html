@@ -1,0 +1,778 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>RedFlag Radar - AI That Reads Between the Texts</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&family=DM+Serif+Display&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --cherry: #990011;
+            --navy: #2F3C7E;
+            --cream: #FCF6F5;
+            --dark: #1A1A2E;
+            --text: #333333;
+            --gray: #999999;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Space Mono', monospace;
+            background: var(--cream);
+            color: var(--text);
+            overflow-x: hidden;
+        }
+
+        /* Animated background pattern */
+        body::before {
+            content: '';
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: 
+                repeating-linear-gradient(
+                    45deg,
+                    transparent,
+                    transparent 50px,
+                    rgba(153, 0, 17, 0.02) 50px,
+                    rgba(153, 0, 17, 0.02) 100px
+                );
+            animation: slidePattern 60s linear infinite;
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        @keyframes slidePattern {
+            0% { transform: translate(0, 0); }
+            100% { transform: translate(100px, 100px); }
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+            position: relative;
+            z-index: 1;
+        }
+
+        /* Hero Section */
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            padding: 60px 20px;
+            position: relative;
+        }
+
+        .flag-icon {
+            font-size: 80px;
+            margin-bottom: 20px;
+            animation: wave 3s ease-in-out infinite;
+        }
+
+        @keyframes wave {
+            0%, 100% { transform: rotate(0deg); }
+            25% { transform: rotate(-15deg); }
+            75% { transform: rotate(15deg); }
+        }
+
+        h1 {
+            font-family: 'DM Serif Display', serif;
+            font-size: clamp(48px, 8vw, 96px);
+            color: var(--cherry);
+            margin-bottom: 20px;
+            line-height: 1.1;
+            animation: fadeInUp 0.8s ease-out;
+        }
+
+        .tagline {
+            font-size: clamp(20px, 3vw, 32px);
+            color: var(--navy);
+            margin-bottom: 30px;
+            font-weight: 400;
+            animation: fadeInUp 0.8s ease-out 0.2s both;
+        }
+
+        .tagline em {
+            font-style: italic;
+            color: var(--cherry);
+            font-weight: 700;
+        }
+
+        .subtitle {
+            font-size: 18px;
+            color: var(--gray);
+            margin-bottom: 50px;
+            max-width: 600px;
+            animation: fadeInUp 0.8s ease-out 0.4s both;
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* CTA Button */
+        .cta-primary {
+            display: inline-block;
+            background: var(--cherry);
+            color: white;
+            padding: 20px 50px;
+            font-size: 18px;
+            font-weight: 700;
+            text-decoration: none;
+            border: none;
+            cursor: pointer;
+            position: relative;
+            overflow: hidden;
+            transition: all 0.3s ease;
+            animation: fadeInUp 0.8s ease-out 0.6s both;
+            box-shadow: 0 10px 30px rgba(153, 0, 17, 0.3);
+        }
+
+        .cta-primary::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.2), transparent);
+            transition: left 0.5s;
+        }
+
+        .cta-primary:hover::before {
+            left: 100%;
+        }
+
+        .cta-primary:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 15px 40px rgba(153, 0, 17, 0.4);
+        }
+
+        /* Problem Section */
+        .problem-section {
+            padding: 100px 20px;
+            background: white;
+        }
+
+        .section-title {
+            font-family: 'DM Serif Display', serif;
+            font-size: clamp(36px, 6vw, 56px);
+            color: var(--navy);
+            margin-bottom: 60px;
+            text-align: center;
+        }
+
+        .problem-cards {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 30px;
+            margin-top: 40px;
+        }
+
+        .problem-card {
+            background: var(--cream);
+            padding: 40px 30px;
+            border-left: 6px solid var(--cherry);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            position: relative;
+        }
+
+        .problem-card:hover {
+            transform: translateX(10px);
+            box-shadow: -10px 10px 30px rgba(0,0,0,0.1);
+        }
+
+        .problem-card .emoji {
+            font-size: 48px;
+            margin-bottom: 20px;
+            display: block;
+        }
+
+        .problem-card h3 {
+            font-size: 24px;
+            color: var(--navy);
+            margin-bottom: 15px;
+        }
+
+        .problem-card p {
+            color: var(--text);
+            line-height: 1.6;
+            font-size: 15px;
+        }
+
+        /* Features Section */
+        .features-section {
+            padding: 100px 20px;
+            background: var(--dark);
+            color: white;
+        }
+
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 40px;
+            margin-top: 60px;
+        }
+
+        .feature {
+            text-align: center;
+            padding: 30px;
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 0;
+            transition: all 0.3s ease;
+            border: 2px solid transparent;
+        }
+
+        .feature:hover {
+            background: rgba(153, 0, 17, 0.1);
+            border-color: var(--cherry);
+            transform: scale(1.05);
+        }
+
+        .feature .icon {
+            font-size: 48px;
+            margin-bottom: 20px;
+        }
+
+        .feature h3 {
+            font-size: 20px;
+            margin-bottom: 15px;
+            color: var(--cream);
+        }
+
+        .feature p {
+            font-size: 14px;
+            color: var(--gray);
+            line-height: 1.6;
+        }
+
+        /* Waitlist Section */
+        .waitlist-section {
+            padding: 100px 20px;
+            background: var(--cream);
+            text-align: center;
+        }
+
+        .waitlist-form {
+            max-width: 600px;
+            margin: 40px auto 0;
+            display: flex;
+            gap: 15px;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+
+        .waitlist-input {
+            flex: 1;
+            min-width: 250px;
+            padding: 18px 25px;
+            font-family: 'Space Mono', monospace;
+            font-size: 16px;
+            border: 3px solid var(--navy);
+            background: white;
+            color: var(--text);
+            outline: none;
+            transition: all 0.3s ease;
+        }
+
+        .waitlist-input:focus {
+            border-color: var(--cherry);
+            box-shadow: 0 0 0 3px rgba(153, 0, 17, 0.1);
+        }
+
+        .waitlist-submit {
+            padding: 18px 40px;
+            background: var(--cherry);
+            color: white;
+            border: none;
+            font-family: 'Space Mono', monospace;
+            font-size: 16px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .waitlist-submit:hover {
+            background: var(--navy);
+            transform: translateY(-2px);
+            box-shadow: 0 10px 25px rgba(47, 60, 126, 0.3);
+        }
+
+        .early-access-note {
+            margin-top: 30px;
+            font-size: 14px;
+            color: var(--gray);
+        }
+
+        /* Survey Section */
+        .survey-section {
+            padding: 100px 20px;
+            background: white;
+        }
+
+        .survey-form {
+            max-width: 700px;
+            margin: 40px auto 0;
+        }
+
+        .survey-question {
+            margin-bottom: 40px;
+            padding: 30px;
+            background: var(--cream);
+            border-left: 4px solid var(--cherry);
+        }
+
+        .survey-question label {
+            display: block;
+            font-size: 18px;
+            color: var(--navy);
+            margin-bottom: 20px;
+            font-weight: 700;
+        }
+
+        .survey-options {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .survey-option {
+            display: flex;
+            align-items: center;
+            padding: 15px 20px;
+            background: white;
+            border: 2px solid #ddd;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+
+        .survey-option:hover {
+            border-color: var(--cherry);
+            background: rgba(153, 0, 17, 0.05);
+        }
+
+        .survey-option input {
+            margin-right: 15px;
+            width: 20px;
+            height: 20px;
+            cursor: pointer;
+        }
+
+        textarea.survey-input {
+            width: 100%;
+            min-height: 120px;
+            padding: 15px;
+            font-family: 'Space Mono', monospace;
+            font-size: 14px;
+            border: 2px solid #ddd;
+            background: white;
+            resize: vertical;
+            outline: none;
+            transition: border-color 0.3s ease;
+        }
+
+        textarea.survey-input:focus {
+            border-color: var(--cherry);
+        }
+
+        .survey-submit {
+            width: 100%;
+            padding: 20px;
+            background: var(--navy);
+            color: white;
+            border: none;
+            font-family: 'Space Mono', monospace;
+            font-size: 18px;
+            font-weight: 700;
+            cursor: pointer;
+            margin-top: 20px;
+            transition: all 0.3s ease;
+        }
+
+        .survey-submit:hover {
+            background: var(--cherry);
+            transform: translateY(-2px);
+            box-shadow: 0 10px 30px rgba(153, 0, 17, 0.3);
+        }
+
+        /* Footer */
+        footer {
+            padding: 40px 20px;
+            background: var(--dark);
+            color: var(--gray);
+            text-align: center;
+            font-size: 14px;
+        }
+
+        footer .heart {
+            color: var(--cherry);
+            animation: pulse 1.5s ease-in-out infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.1); }
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .hero {
+                min-height: 80vh;
+            }
+
+            .waitlist-form {
+                flex-direction: column;
+            }
+
+            .waitlist-input {
+                width: 100%;
+            }
+
+            .problem-cards {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        /* Success message */
+        .success-message {
+            display: none;
+            padding: 20px;
+            background: #10B981;
+            color: white;
+            text-align: center;
+            font-weight: 700;
+            margin-top: 20px;
+            animation: fadeInUp 0.5s ease-out;
+        }
+
+        .success-message.show {
+            display: block;
+        }
+    </style>
+</head>
+<body>
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="container">
+            <div class="flag-icon">🚩</div>
+            <h1>RedFlag Radar</h1>
+            <p class="tagline">AI that reads <em>between the texts</em></p>
+            <p class="subtitle">Stop sending screenshots to friends. Get instant relationship clarity powered by AI.</p>
+            <a href="#waitlist" class="cta-primary">Join the Waitlist</a>
+        </div>
+    </section>
+
+    <!-- Problem Section -->
+    <section class="problem-section">
+        <div class="container">
+            <h2 class="section-title">We've All Been There</h2>
+            <div class="problem-cards">
+                <div class="problem-card">
+                    <span class="emoji">😰</span>
+                    <h3>Mixed Signals</h3>
+                    <p>They text back instantly one day, then ghost you for three. You're left wondering: "Are they interested or just playing games?"</p>
+                </div>
+                <div class="problem-card">
+                    <span class="emoji">💬</span>
+                    <h3>Screenshot Spiral</h3>
+                    <p>You send screenshots to 5 different group chats asking "Is this a red flag?" Everyone gives different advice. More confused than before.</p>
+                </div>
+                <div class="problem-card">
+                    <span class="emoji">😔</span>
+                    <h3>Toxic Patterns</h3>
+                    <p>Breadcrumbing, gaslighting, love bombing — these manipulation tactics are hard to spot when you're in it. You deserve clarity.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Features Section -->
+    <section class="features-section">
+        <div class="container">
+            <h2 class="section-title" style="color: var(--cream);">How RedFlag Radar Works</h2>
+            <div class="features-grid">
+                <div class="feature">
+                    <div class="icon">📸</div>
+                    <h3>Upload Screenshot</h3>
+                    <p>Take a screenshot of your conversation. No copy-pasting, no hassle.</p>
+                </div>
+                <div class="feature">
+                    <div class="icon">🧠</div>
+                    <h3>AI Analysis</h3>
+                    <p>Our AI analyzes tone, consistency, manipulation patterns, and emotional effort.</p>
+                </div>
+                <div class="feature">
+                    <div class="icon">📊</div>
+                    <h3>Get Your Score</h3>
+                    <p>Red flag score, green flag score, and detected behaviors with context.</p>
+                </div>
+                <div class="feature">
+                    <div class="icon">💡</div>
+                    <h3>Smart Suggestions</h3>
+                    <p>Get personalized advice and response coaching based on your situation.</p>
+                </div>
+                <div class="feature">
+                    <div class="icon">📈</div>
+                    <h3>Track Patterns</h3>
+                    <p>See how behavior changes over time. Spot trends you might have missed.</p>
+                </div>
+                <div class="feature">
+                    <div class="icon">🎯</div>
+                    <h3>Context-Aware</h3>
+                    <p>Different relationship stages need different analysis. We get it.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Waitlist Section -->
+    <section class="waitlist-section" id="waitlist">
+        <div class="container">
+            <h2 class="section-title">Be First to Get Clarity</h2>
+            <p class="subtitle">Join the waitlist and get early access when we launch.</p>
+            <form class="waitlist-form" id="waitlistForm">
+                <input type="email" class="waitlist-input" placeholder="your.email@example.com" required>
+                <button type="submit" class="waitlist-submit">Join Waitlist</button>
+            </form>
+            <div class="success-message" id="waitlistSuccess">
+                ✓ You're on the list! We'll email you when we launch.
+            </div>
+            <p class="early-access-note">Early members get lifetime 50% off premium features</p>
+        </div>
+    </section>
+
+    <!-- Survey Section -->
+    <section class="survey-section">
+        <div class="container">
+            <h2 class="section-title">Help Us Build For You</h2>
+            <p class="subtitle">Quick survey (2 mins) to help us create the perfect tool</p>
+            
+            <form class="survey-form" id="surveyForm">
+                <div class="survey-question">
+                    <label>1. How often do you find yourself analyzing texts from someone you're dating/interested in?</label>
+                    <div class="survey-options">
+                        <label class="survey-option">
+                            <input type="radio" name="frequency" value="daily" required>
+                            <span>Daily - I'm constantly overthinking messages</span>
+                        </label>
+                        <label class="survey-option">
+                            <input type="radio" name="frequency" value="weekly" required>
+                            <span>Few times a week</span>
+                        </label>
+                        <label class="survey-option">
+                            <input type="radio" name="frequency" value="monthly" required>
+                            <span>Once or twice a month</span>
+                        </label>
+                        <label class="survey-option">
+                            <input type="radio" name="frequency" value="rarely" required>
+                            <span>Rarely, but wish I had help when I need it</span>
+                        </label>
+                    </div>
+                </div>
+
+                <div class="survey-question">
+                    <label>2. What's your biggest frustration when trying to understand someone's intentions?</label>
+                    <div class="survey-options">
+                        <label class="survey-option">
+                            <input type="checkbox" name="frustration" value="mixed-signals">
+                            <span>Mixed signals - hot and cold behavior</span>
+                        </label>
+                        <label class="survey-option">
+                            <input type="checkbox" name="frustration" value="not-sure">
+                            <span>Not sure if they're actually interested or just being nice</span>
+                        </label>
+                        <label class="survey-option">
+                            <input type="checkbox" name="frustration" value="manipulation">
+                            <span>Worried I'm being manipulated/gaslighted</span>
+                        </label>
+                        <label class="survey-option">
+                            <input type="checkbox" name="frustration" value="patterns">
+                            <span>I keep falling for the same toxic patterns</span>
+                        </label>
+                        <label class="survey-option">
+                            <input type="checkbox" name="frustration" value="friends">
+                            <span>Friends give conflicting advice</span>
+                        </label>
+                    </div>
+                </div>
+
+                <div class="survey-question">
+                    <label>3. Would you pay ₹149-299/month for unlimited analysis + premium features?</label>
+                    <div class="survey-options">
+                        <label class="survey-option">
+                            <input type="radio" name="pricing" value="yes" required>
+                            <span>Yes, definitely worth it for peace of mind</span>
+                        </label>
+                        <label class="survey-option">
+                            <input type="radio" name="pricing" value="maybe" required>
+                            <span>Maybe - depends on how accurate it is</span>
+                        </label>
+                        <label class="survey-option">
+                            <input type="radio" name="pricing" value="free" required>
+                            <span>I'd prefer free version only</span>
+                        </label>
+                        <label class="survey-option">
+                            <input type="radio" name="pricing" value="expensive" required>
+                            <span>Too expensive for me</span>
+                        </label>
+                    </div>
+                </div>
+
+                <div class="survey-question">
+                    <label>4. Which feature would you use MOST?</label>
+                    <div class="survey-options">
+                        <label class="survey-option">
+                            <input type="radio" name="top-feature" value="instant-analysis" required>
+                            <span>Instant red/green flag analysis</span>
+                        </label>
+                        <label class="survey-option">
+                            <input type="radio" name="top-feature" value="manipulation" required>
+                            <span>Manipulation pattern detection</span>
+                        </label>
+                        <label class="survey-option">
+                            <input type="radio" name="top-feature" value="trends" required>
+                            <span>Trend analysis over time</span>
+                        </label>
+                        <label class="survey-option">
+                            <input type="radio" name="top-feature" value="responses" required>
+                            <span>Smart response suggestions</span>
+                        </label>
+                        <label class="survey-option">
+                            <input type="radio" name="top-feature" value="attachment" required>
+                            <span>Attachment style insights</span>
+                        </label>
+                    </div>
+                </div>
+
+                <div class="survey-question">
+                    <label>5. Anything else we should know? (What would make this perfect for you?)</label>
+                    <textarea class="survey-input" name="additional" placeholder="Share your thoughts..."></textarea>
+                </div>
+
+                <button type="submit" class="survey-submit">Submit Survey</button>
+                <div class="success-message" id="surveySuccess">
+                    🎉 Thank you! Your feedback helps us build the perfect tool for you.
+                </div>
+            </form>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <p>Made with <span class="heart">♥</span> for Gen Z navigating modern dating</p>
+        <p style="margin-top: 10px; font-size: 12px;">© 2026 RedFlag Radar. Coming Soon.</p>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script>
+        // Supabase configuration
+         // Replace these with your actual Supabase URL and Anon Key
+         const SUPABASE_URL = 'https://iuqjbchrvojmhedbwkdm.supabase.co';
+         const SUPABASE_ANON_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Iml1cWpiY2hydm9qbWhlZGJ3a2RtIiwicm9sZSI6ImFub24iLCJpYXQiOjE3NzA5MTI0MzcsImV4cCI6MjA4NjQ4ODQzN30.sA1sX_QnYnatV7HOLX2jkdfZqFcyn-zIY9n1rSw9rMQ';
+        
+        const supabaseClient = supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
+
+        // Waitlist form handler
+        document.getElementById('waitlistForm').addEventListener('submit', async function(e) {
+            e.preventDefault();
+            const emailInput = this.querySelector('input[type="email"]');
+            const email = emailInput.value;
+            const submitBtn = this.querySelector('button');
+            
+            try {
+                if (SUPABASE_ANON_KEY === 'YOUR_SUPABASE_ANON_KEY') {
+                    throw new Error('Please set your SUPABASE_ANON_KEY in the script section of the HTML file.');
+                }
+
+                submitBtn.disabled = true;
+                submitBtn.textContent = 'Joining...';
+
+                const { data, error } = await supabaseClient
+                    .from('waitlist')
+                    .insert([{ email: email }]);
+
+                if (error) throw error;
+
+                console.log('Waitlist signup success:', email);
+                this.style.display = 'none'; // Hide form
+                document.getElementById('waitlistSuccess').classList.add('show');
+            } catch (error) {
+                console.error('Waitlist Error:', error);
+                alert('Waitlist Error: ' + (error.message || 'Unknown error occurred'));
+            } finally {
+                submitBtn.disabled = false;
+                submitBtn.textContent = 'Join Waitlist';
+            }
+        });
+
+        // Survey form handler
+        document.getElementById('surveyForm').addEventListener('submit', async function(e) {
+            e.preventDefault();
+            
+            const submitBtn = this.querySelector('button[type="submit"]');
+            const formData = new FormData(this);
+            const surveyData = {
+                frequency: formData.get('frequency'),
+                frustrations: formData.getAll('frustration'),
+                pricing: formData.get('pricing'),
+                top_feature: formData.get('top-feature'),
+                additional: formData.get('additional')
+            };
+            
+            try {
+                if (SUPABASE_ANON_KEY === 'YOUR_SUPABASE_ANON_KEY') {
+                    throw new Error('Please set your SUPABASE_ANON_KEY in the script section of the HTML file.');
+                }
+
+                submitBtn.disabled = true;
+                submitBtn.textContent = 'Submitting...';
+
+                const { data, error } = await supabaseClient
+                    .from('survey_responses')
+                    .insert([surveyData]);
+
+                if (error) throw error;
+
+                console.log('Survey response success:', surveyData);
+                this.style.display = 'none'; // Hide form
+                document.getElementById('surveySuccess').classList.add('show');
+                document.getElementById('surveySuccess').scrollIntoView({ behavior: 'smooth' });
+            } catch (error) {
+                console.error('Survey Error:', error);
+                alert('Survey Error: ' + (error.message || 'Unknown error occurred'));
+            } finally {
+                submitBtn.disabled = false;
+                submitBtn.textContent = 'Submit Survey';
+            }
+        });
+
+        // Smooth scroll for CTA
+        document.querySelector('a[href="#waitlist"]').addEventListener('click', function(e) {
+            e.preventDefault();
+            document.getElementById('waitlist').scrollIntoView({ 
+                behavior: 'smooth' 
+            });
+        });
+    </script>
+</body>
+</html>
