@@ -1,6 +1,6 @@
 # RedFlag Radar 🚩
 
-AI that reads *between the texts*. Stop sending screenshots to friends. Get instant relationship clarity powered by AI.
+AI that reads *between the texts*. Specially built for Gen Z to provide dating tips, suggestions, and instant relationship clarity powered by AI.
 
 ## Project Overview
 RedFlag Radar is a validation landing page designed to test the market demand for an AI-powered relationship analysis tool. It features:
